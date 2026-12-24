@@ -9,7 +9,7 @@ export function LangPicker() {
   const router = useRouter();
   useEffect(() => {
     let saved = '';
-    try { saved = localStorage.getItem('hmmly-lang') ?? ''; } catch { /* storage may be blocked */ }
+    try { saved = localStorage.getItem('thinkflies-lang') ?? ''; } catch { /* storage may be blocked */ }
     const pick = saved === 'bn' || saved === 'en' ? saved : navigator.language.toLowerCase().startsWith('bn') ? 'bn' : 'en';
     router.replace(`/${pick}/`);
   }, [router]);

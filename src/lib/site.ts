@@ -1,8 +1,8 @@
 import type { Lang } from '@/content/types';
 
 /** Change these when the real domain / store listing / mailbox exist. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hmmly.app').replace(/\/$/, '');
-export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.hmmly.hmmly';
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://thinkflies.example').replace(/\/$/, '');
+export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.thinkflies.app';
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? '';
 /** WhatsApp number for support, digits only with country code (e.g. 8801XXXXXXXXX). Override with NEXT_PUBLIC_WHATSAPP. */
 export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP ?? '8801929829031').replace(/\D/g, '');

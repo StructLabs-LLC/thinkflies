@@ -1,4 +1,4 @@
-# Hmmly website
+# Thinkflies website
 
 Next.js (App Router) + TypeScript, exported as a fully static site (`out/`). Backend = Firebase project `hmmly-9c97e` (client SDK only, no server to run).
 
@@ -9,7 +9,7 @@ Next.js (App Router) + TypeScript, exported as a fully static site (`out/`). Bac
 - `npm run build` – writes the static site to `out/` (deploy anywhere: Firebase Hosting, Netlify, Cloudflare Pages, any static host)
 
 ## Before going live (edit `src/lib/site.ts` or set env vars)
-- `NEXT_PUBLIC_SITE_URL` – real domain (default placeholder `https://hmmly.app`; drives canonical, hreflang, sitemap, JSON-LD)
+- `NEXT_PUBLIC_SITE_URL` – real domain (default placeholder `https://thinkflies.example`; drives canonical, hreflang, sitemap, JSON-LD)
 - `NEXT_PUBLIC_SUPPORT_EMAIL` – shown on the contact page
 - Firebase console → Authentication → Settings → Authorized domains: add the real domain (needed for Google admin sign-in and phone OTP on the web)
 - `PLAY_URL` in `src/lib/site.ts` once the app is live; replace `public/images/qr-play.svg` with a QR of the final link
