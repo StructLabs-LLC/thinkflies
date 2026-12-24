@@ -1,6 +1,6 @@
 # Thinkflies website
 
-Next.js (App Router) + TypeScript, exported as a fully static site (`out/`). Backend = Firebase project `hmmly-9c97e` (client SDK only, no server to run).
+Next.js (App Router) + TypeScript, exported as a fully static site (`out/`). Backend = Firebase project `thinkflies` (client SDK only, no server to run).
 
 ## Commands
 - `npm install`

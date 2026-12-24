@@ -8,7 +8,7 @@ export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? '';
 export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP ?? '8801929829031').replace(/\D/g, '');
 export const waLink = (lang: Lang) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lang === 'bn' ? 'হ্যালো Thinkflies! আমার একটা প্রশ্ন আছে।' : 'Hello Thinkflies! I have a question.')}`;
-export const ADMIN_EMAILS = (process.env.NEXT_PUBLIC_ADMIN_EMAILS ?? 'subscriptionstructlab@gmail.com,ashibadnan42@gmail.com').split(',').map((s) => s.trim().toLowerCase());
+export const ADMIN_EMAILS = (process.env.NEXT_PUBLIC_ADMIN_EMAILS ?? 'subscriptionstructlab@gmail.com,ashibadnan42@gmail.com,adnan42916@gmail.com').split(',').map((s) => s.trim().toLowerCase());
 
 export const FONTS_HREF =
   'https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Baloo+Da+2:wght@500;600;700&family=Nunito:wght@400;600;700&family=Anek+Bangla:wght@400;500;600;700&display=swap';

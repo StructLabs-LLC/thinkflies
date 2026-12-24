@@ -3,11 +3,11 @@
  * Fill `appId` and `apiKey` from Firebase console → Project settings → Your apps → Web app.
  */
 export const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? 'AIzaSyD5mF6U_fWnLFa4eBzUjFNA8_LiwkawZTA',
-  authDomain: 'hmmly-9c97e.firebaseapp.com',
-  projectId: 'hmmly-9c97e',
-  storageBucket: 'hmmly-9c97e.firebasestorage.app',
-  messagingSenderId: '179014281067',
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? '1:179014281067:web:e989d96785f8b719094e2e',
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? 'AIzaSyCrOf0k_OViIgH_DrA7yk2azIxpHEt9mgg',
+  authDomain: 'thinkflies.firebaseapp.com',
+  projectId: 'thinkflies',
+  storageBucket: 'thinkflies.firebasestorage.app',
+  messagingSenderId: '229605783956',
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID ?? '1:229605783956:web:c754a21524ec69754ef781',
 };
 export const firebaseReady = Boolean(firebaseConfig.apiKey && firebaseConfig.appId);
