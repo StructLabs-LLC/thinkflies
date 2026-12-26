@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import type { BlogContent, HomeContent, Lang } from '@/content/types';
 import { LANGS } from '@/content/types';
-import { OG_LOCALE, PLAY_URL, SITE_URL } from './site';
+import { BOOK_PRICE, OG_LOCALE, SITE_URL } from './site';
+import { BOOK_SEO } from '@/content/bookSeo';
 
 export type PageKey = 'home' | 'blog' | 'books' | 'privacy' | 'contact' | 'delete-account' | 'waitlist';
 const PATH: Record<PageKey, string> = { home: '', blog: 'blog/', books: 'books/', privacy: 'privacy/', contact: 'contact/', 'delete-account': 'delete-account/', waitlist: 'waitlist/' };
@@ -9,18 +10,18 @@ export const urlOf = (lang: Lang, page: PageKey) => `${SITE_URL}/${lang}/${PATH[
 
 export const COPY: Record<Lang, Record<PageKey, { title: string; description: string }>> = {
   en: {
-    home: { title: 'Thinkflies: Thinking Games for Kids 3–5 (Bangla & English)', description: 'Free, ad-free app for children aged 3–5. Jonu the firefly has a small problem every day — your child solves it with real things at home.' },
+    home: { title: 'Thinkflies: Brain Games & Activity Books for Kids 3–5', description: 'Brain games, activity books and play kits for children aged 3–5 in Bangla and English. Screen-light thinking play that parents and kids do together.' },
     blog: { title: 'Why Thinkflies? Who it is for, and what children gain | Thinkflies', description: 'How small everyday problems grow big thinking — a plain guide for parents, grandparents and everyone who looks after a little one.' },
-    books: { title: 'Brainy Bee Activity Book — Thinkflies Books', description: 'A 33-page printed brain-booster activity book for ages 3–5: mazes, logic, counting and colouring. Order with cash on delivery.' },
+    books: { title: 'Brain Development Activity Book for Kids 3–5 | Thinkflies', description: 'Brainy Bee: a 33-page brain games activity book for 3–5 year olds with mazes, logic puzzles, counting and colouring. Cash on delivery in Bangladesh.' },
     privacy: { title: 'Privacy Policy — Thinkflies', description: 'What Thinkflies keeps about you and your child, why, where it is stored and how to delete it.' },
     contact: { title: 'Contact — Thinkflies', description: 'Questions, ideas or a problem with the app? Write to the Thinkflies team.' },
     waitlist: { title: 'Join the Thinkflies waitlist', description: 'Leave your number and be first to know when Thinkflies, the free thinking-games app for children aged 3–5, is ready.' },
     'delete-account': { title: 'Delete my data — Thinkflies', description: 'A parent can erase everything Thinkflies stores online: child’s nickname and age, progress, gift details and the sign-in.' },
   },
   bn: {
-    home: { title: 'Thinkflies: ৩–৫ বছরের শিশুদের ভাবনার খেলা (বাংলা ও ইংরেজি)', description: '৩–৫ বছরের শিশুদের জন্য ফ্রি, বিজ্ঞাপনহীন অ্যাপ। জোনাকি জোনুর প্রতিদিনের ছোট সমস্যা বাচ্চা ঘরের জিনিস দিয়ে সমাধান করে — আপনি পাশে থাকেন।' },
+    home: { title: 'Thinkflies: ৩–৫ বছরের বাচ্চাদের ব্রেইন গেম ও অ্যাক্টিভিটি বই', description: '৩–৫ বছরের বাচ্চাদের বুদ্ধির খেলা, অ্যাক্টিভিটি বই ও প্লে কিট — বাংলা ও ইংরেজিতে। বাবা-মা আর বাচ্চা একসাথে খেলেন।' },
     blog: { title: 'কেন Thinkflies? কাদের জন্য, আর বাচ্চারা কী পায় | Thinkflies', description: 'ঘরের ছোট ছোট সমস্যা কীভাবে বড় ভাবনা তৈরি করে — অভিভাবক, দাদা-দাদি ও শিশুর যত্ন নেওয়া সবার জন্য একটি সহজ গাইড।' },
-    books: { title: 'মৌ-এর মগজ খেলা — Thinkflies বই', description: '৩–৫ বছরের জন্য ৩৩ পৃষ্ঠার ছাপানো মগজ খেলার বই: গোলকধাঁধা, যুক্তি, গোনা ও রং করা। ক্যাশ অন ডেলিভারিতে অর্ডার করুন।' },
+    books: { title: 'বাচ্চাদের বুদ্ধি বিকাশের অ্যাক্টিভিটি বই (৩–৫ বছর) | মৌ-এর মগজ খেলা', description: 'বাচ্চাদের ব্রেইন গেম বই: ৩৩ পৃষ্ঠায় গোলকধাঁধা, যুক্তির ধাঁধা, গোনা ও রং করা। ৩–৫ বছরের জন্য। সারা দেশে ক্যাশ অন ডেলিভারি।' },
     privacy: { title: 'গোপনীয়তা নীতি — Thinkflies', description: 'Thinkflies আপনার ও আপনার শিশুর কী তথ্য রাখে, কেন রাখে, কোথায় থাকে আর কীভাবে মুছবেন।' },
     contact: { title: 'যোগাযোগ — Thinkflies', description: 'প্রশ্ন, পরামর্শ বা অ্যাপে সমস্যা? Thinkflies দলকে লিখুন।' },
     waitlist: { title: 'Thinkflies ওয়েটলিস্টে নাম লেখান', description: 'নম্বর দিন, ৩–৫ বছরের শিশুদের ফ্রি ভাবনার খেলার অ্যাপ Thinkflies চালু হলেই সবার আগে জানুন।' },
@@ -56,7 +57,7 @@ export function homeLd(lang: Lang, c: HomeContent) {
     '@context': 'https://schema.org',
     '@graph': [
       ORG, SITE,
-      { '@type': 'MobileApplication', name: 'Thinkflies', operatingSystem: 'ANDROID', applicationCategory: 'EducationalApplication', description: COPY[lang].home.description, inLanguage: ['en', 'bn'], installUrl: PLAY_URL, downloadUrl: PLAY_URL, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, audience: { '@type': 'PeopleAudience', suggestedMinAge: 3, suggestedMaxAge: 5 }, url: urlOf(lang, 'home'), publisher: { '@id': `${SITE_URL}/#org` } },
+      { '@type': 'MobileApplication', name: 'Thinkflies', operatingSystem: 'ANDROID', applicationCategory: 'EducationalApplication', description: COPY[lang].home.description, inLanguage: ['en', 'bn'], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, audience: { '@type': 'PeopleAudience', suggestedMinAge: 3, suggestedMaxAge: 5 }, url: urlOf(lang, 'home'), publisher: { '@id': `${SITE_URL}/#org` } },
       { '@type': 'FAQPage', mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     ],
   };
@@ -69,6 +70,17 @@ export function blogLd(lang: Lang, c: BlogContent) {
       ORG, SITE,
       { '@type': 'BlogPosting', headline: c.t.title, description: COPY[lang].blog.description, inLanguage: lang, mainEntityOfPage: urlOf(lang, 'blog'), image: `${SITE_URL}/og-image.png`, author: { '@id': `${SITE_URL}/#org` }, publisher: { '@id': `${SITE_URL}/#org` }, datePublished: '2026-11-10', dateModified: '2026-11-12' },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Thinkflies', item: urlOf(lang, 'home') }, { '@type': 'ListItem', position: 2, name: c.t.title, item: urlOf(lang, 'blog') }] },
+    ],
+  };
+}
+
+export function booksLd(lang: Lang) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ORG, SITE,
+      { '@type': ['Book', 'Product'], name: lang === 'bn' ? 'মৌ-এর মগজ খেলা' : 'Buzzy’s Brain Games (Brainy Bee)', description: COPY[lang].books.description, image: `${SITE_URL}/images/books/brainy-bee${lang === 'en' ? '-en' : ''}-cover.webp`, inLanguage: lang, numberOfPages: 33, typicalAgeRange: '3-5', brand: { '@type': 'Brand', name: 'Thinkflies' }, offers: { '@type': 'Offer', price: String(BOOK_PRICE), priceCurrency: 'BDT', url: urlOf(lang, 'books') } },
+      { '@type': 'FAQPage', mainEntity: BOOK_SEO[lang].faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   };
 }
