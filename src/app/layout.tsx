@@ -5,6 +5,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: { google: 'm-z-GNgeiMo9zu6a3FEhiW3GgU-y_ueAneil1643MEo' },
   applicationName: 'Thinkflies',
   icons: { icon: '/favicon-192.png', apple: '/apple-touch-icon.png' },
 };
