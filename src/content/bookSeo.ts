@@ -18,8 +18,8 @@ export const BOOK_SEO: Record<Lang, { heading: string; intro: string; skillsHead
     ],
   },
   en: {
-    heading: 'A brain development activity book for kids aged 3–5',
-    intro: 'Brainy Bee is a printed brain games book. Your child looks, thinks, draws and solves on their own while you sit alongside — a good screen-free activity to share.',
+    heading: 'A brain boosting activity book for kids aged 3–5',
+    intro: 'Looking for baby brain boosting activities or a brain development book for your little one? Brainy Bee is a printed brain booster book for ages 3–5. Your child looks, thinks, draws and solves on their own while you sit alongside — a good screen-free activity to share.',
     skillsHeading: 'What your child practises',
     skills: ['Focus', 'Logic puzzles and problem solving', 'Memory', 'Counting and shapes', 'Colouring and fine motor control'],
     faqHeading: 'Questions parents ask',

@@ -10,9 +10,9 @@ export const urlOf = (lang: Lang, page: PageKey) => `${SITE_URL}/${lang}/${PATH[
 
 export const COPY: Record<Lang, Record<PageKey, { title: string; description: string }>> = {
   en: {
-    home: { title: 'Thinkflies: Brain Games & Activity Books for Kids 3–5', description: 'Brain games, activity books and play kits for children aged 3–5 in Bangla and English. Screen-light thinking play that parents and kids do together.' },
+    home: { title: 'Thinkflies: Baby & Kids Brain Boosting Games and Books (3–5)', description: 'Brain boosting games, activity books and play kits for little ones aged 3–5 in Bangla and English. Screen-light thinking play that parents and kids do together.' },
     blog: { title: 'Why Thinkflies? Who it is for, and what children gain | Thinkflies', description: 'How small everyday problems grow big thinking — a plain guide for parents, grandparents and everyone who looks after a little one.' },
-    books: { title: 'Brain Development Activity Book for Kids 3–5 | Thinkflies', description: 'Brainy Bee: a 33-page brain games activity book for 3–5 year olds with mazes, logic puzzles, counting and colouring. Cash on delivery in Bangladesh.' },
+    books: { title: 'Brain Booster Book for Kids 3–5 | Baby Brain Development Activity Book', description: 'Brainy Bee: a 33-page brain games activity book for 3–5 year olds with mazes, logic puzzles, counting and colouring. Cash on delivery in Bangladesh.' },
     privacy: { title: 'Privacy Policy — Thinkflies', description: 'What Thinkflies keeps about you and your child, why, where it is stored and how to delete it.' },
     contact: { title: 'Contact — Thinkflies', description: 'Questions, ideas or a problem with the app? Write to the Thinkflies team.' },
     waitlist: { title: 'Join the Thinkflies waitlist', description: 'Leave your number and be first to know when Thinkflies, the free thinking-games app for children aged 3–5, is ready.' },
