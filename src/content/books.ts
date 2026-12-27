@@ -4,7 +4,7 @@ const bnBook = {
   cover: '/images/books/brainy-bee-cover.webp',
   pages: [
     { src: '/images/books/brainy-bee-page-maze.webp', en: 'Maze: help Buzzy find the way home', bn: 'গোলকধাঁধা: মৌ-কে মৌচাকে ফেরাও' },
-    { src: '/images/books/brainy-bee-page-logic.webp', en: 'Logic: which one is different?', bn: 'যুক্তি: কোনটা আলাদা?' },
+    { src: '/images/books/brainy-bee-kit-game.webp', en: 'A kit game: how many in the mirror?', bn: 'ফ্রি কিটের খেলা: আয়নায় কয়টা দেখবে?' },
     { src: '/images/books/brainy-bee-page-colour.webp', en: 'Creativity: colour by number', bn: 'সৃজনশীলতা: সংখ্যা দেখে রং করো' },
   ],
 };
@@ -12,7 +12,7 @@ const enBook = {
   cover: '/images/books/brainy-bee-en-cover.webp',
   pages: [
     { src: '/images/books/brainy-bee-en-page-maze.webp', en: 'Maze: help Buzzy find the way home', bn: 'গোলকধাঁধা: মৌ-কে মৌচাকে ফেরাও' },
-    { src: '/images/books/brainy-bee-en-page-logic.webp', en: 'Logic: which one is different?', bn: 'যুক্তি: কোনটা আলাদা?' },
+    { src: '/images/books/brainy-bee-en-kit-game.webp', en: 'A kit game: how many in the mirror?', bn: 'ফ্রি কিটের খেলা: আয়নায় কয়টা দেখবে?' },
     { src: '/images/books/brainy-bee-en-page-colour.webp', en: 'Creativity: colour by number', bn: 'সৃজনশীলতা: সংখ্যা দেখে রং করো' },
   ],
 };
@@ -35,7 +35,7 @@ export const books: Record<Lang, BooksText> = {
     badge: 'Level 1 · Ages 3–5',
     lead: 'Mazes, odd-one-out puzzles, counting, patterns, dot-to-dot and colour-by-number. Every page trains one thinking skill, with a short tip for the grown-up beside it. This is the English edition; a Bangla edition is also available.',
     perks: ['33 pages, one skill per page', 'Focus · Logic · Memory · Creativity · Fine motor', 'A tip for parents on every page', 'Pay cash when the book arrives'],
-    previewTitle: 'Take a look inside', previewNote: 'Cover and three sample pages. Tap a picture to enlarge.', coverAlt: 'Front cover of Buzzy’s Brain Games',
+    previewTitle: 'Take a look inside', previewNote: 'Cover, sample pages and the free kit. Tap a picture to enlarge.', coverAlt: 'Front cover of Buzzy’s Brain Games',
     price: 'Book price', delivery: 'Delivery', total: 'Total', free: 'Free',
     orderTitle: 'Order your copy', orderLead: 'Fill in your details. We will message you on WhatsApp to confirm, then deliver. You pay in cash on delivery.',
     name: 'Your name', phone: 'WhatsApp number', district: 'District / area', address: 'Full address', qty: 'Copies', note: 'Anything we should know? (optional)', notePh: 'For example: message after 5 pm',
@@ -50,7 +50,7 @@ export const books: Record<Lang, BooksText> = {
     badge: 'লেভেল ১ · বয়স ৩–৫',
     lead: 'গোলকধাঁধা, কোনটা আলাদা, গোনা, নকশা মেলানো, বিন্দু মেলানো আর সংখ্যা দেখে রং করা। প্রতিটি পৃষ্ঠা একটি করে ভাবনার দক্ষতা গড়ে, পাশে অভিভাবকের জন্য ছোট টিপস। বাংলায়, ইংরেজি ইঙ্গিতসহ।',
     perks: ['৩৩ পৃষ্ঠা, প্রতি পৃষ্ঠায় একটি দক্ষতা', 'মনোযোগ · যুক্তি · স্মৃতি · সৃজনশীলতা · হাতের দক্ষতা', 'প্রতি পৃষ্ঠায় অভিভাবকের টিপস', 'বই হাতে পেয়ে টাকা দিন'],
-    previewTitle: 'ভেতরটা একটু দেখুন', previewNote: 'প্রচ্ছদ আর তিনটি নমুনা পৃষ্ঠা। ছবিতে ট্যাপ করলে বড় হবে।', coverAlt: 'মৌ-এর মগজ খেলা বইয়ের প্রচ্ছদ',
+    previewTitle: 'ভেতরটা একটু দেখুন', previewNote: 'প্রচ্ছদ, নমুনা পৃষ্ঠা আর ফ্রি কিট। ছবিতে ট্যাপ করলে বড় হবে।', coverAlt: 'মৌ-এর মগজ খেলা বইয়ের প্রচ্ছদ',
     price: 'বইয়ের দাম', delivery: 'ডেলিভারি', total: 'মোট', free: 'ফ্রি',
     orderTitle: 'বইটি অর্ডার করুন', orderLead: 'আপনার তথ্য দিন। আমরা হোয়াটসঅ্যাপে নিশ্চিত করে পৌঁছে দেব। টাকা দেবেন বই হাতে পেয়ে।',
     name: 'আপনার নাম', phone: 'হোয়াটসঅ্যাপ নম্বর', district: 'জেলা / এলাকা', address: 'পূর্ণ ঠিকানা', qty: 'কয়টি বই', note: 'আর কিছু জানাতে চান? (ঐচ্ছিক)', notePh: 'যেমন: বিকাল ৫টার পর মেসেজ দেবেন',

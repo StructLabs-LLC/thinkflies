@@ -5,7 +5,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import type { Lang } from '@/content/types';
 import { BOOK_IMAGES, books } from '@/content/books';
 import { OrderError, orderTotal, placeOrder } from '@/lib/orders';
-import { BOOK_DELIVERY, BOOK_PRICE } from '@/lib/site';
+import { BOOK_DELIVERY, BOOK_PRICE, BOOK_REGULAR_PRICE } from '@/lib/site';
 import { throttle } from '@/lib/validate';
 import { btnStyle, cardStyle, fieldStyle, h1Style, labelStyle, msgStyle } from './PageShell';
 
@@ -70,7 +70,11 @@ export function BookStore({ lang }: { lang: Lang }) {
             ))}
           </ul>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: "var(--hm-head)", fontSize: 34, fontWeight: 700 }}>{money(BOOK_PRICE, lang)}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap', fontFamily: "var(--hm-head)", fontWeight: 700 }}>
+              {BOOK_REGULAR_PRICE > BOOK_PRICE && <s style={{ fontSize: 22, opacity: 0.55 }}>{money(BOOK_REGULAR_PRICE, lang)}</s>}
+              <span style={{ fontSize: 34 }}>{money(BOOK_PRICE, lang)}</span>
+              {BOOK_REGULAR_PRICE > BOOK_PRICE && <span style={{ fontSize: 14, background: '#E96B45', color: '#fff', borderRadius: 99, padding: '3px 12px', alignSelf: 'center' }}>{lang === 'bn' ? 'অফার · ' + money(BOOK_REGULAR_PRICE - BOOK_PRICE, lang) + ' ছাড়' : 'Offer · save ' + money(BOOK_REGULAR_PRICE - BOOK_PRICE, lang)}</span>}
+            </span>
             <a href="#order" style={{ ...btnStyle, display: 'inline-flex', alignItems: 'center', textDecoration: 'none', background: '#E96B45', color: '#fff' }}>{t.place}</a>
           </div>
         </div>
@@ -108,7 +112,10 @@ export function BookStore({ lang }: { lang: Lang }) {
                   <div style={{ fontFamily: 'var(--hm-head)', fontWeight: 700, fontSize: 17 }}>{lang === 'bn' ? 'মৌ-এর মগজ খেলা' : 'Buzzy’s Brain Games'}</div>
                   <div style={{ fontSize: 13, color: '#5A4A1E' }}>{t.cod}</div>
                 </div>
-                <div style={{ fontFamily: 'var(--hm-head)', fontWeight: 700, fontSize: 24 }}>{money(BOOK_PRICE, lang)}</div>
+                <div style={{ fontFamily: 'var(--hm-head)', fontWeight: 700, fontSize: 24, textAlign: 'right' }}>
+                  {BOOK_REGULAR_PRICE > BOOK_PRICE && <s style={{ display: 'block', fontSize: 15, opacity: 0.55 }}>{money(BOOK_REGULAR_PRICE, lang)}</s>}
+                  {money(BOOK_PRICE, lang)}
+                </div>
               </div>
               <div aria-hidden="true" style={{ height: 10, margin: '0 -1px', background: 'radial-gradient(circle at 5px 50%, #FAF8F3 5px, transparent 5.5px) 0 0 / 22px 10px repeat-x, #FFE9A8', opacity: 1 }} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '4px 20px 18px' }}>
