@@ -8,10 +8,10 @@ export const UPDATED = '2026-11-12';
 export const privacy: Record<Lang, LegalPage> = {
   en: {
     title: 'Privacy Policy',
-    updated: 'Last updated: 12 November 2026',
+    updated: 'Last updated: 1 January 2027',
     intro: 'Thinkflies is a thinking-games app for children aged 3–5 and their parents.',
     sections: [
-      { h: 'Short version', p: ['Thinkflies has no ads, no analytics, no tracking and no social features. If a parent chooses to save progress or claim Jonu’s gift, the details they type are stored securely online (Google Firebase) so progress can come back on a new phone and the gift can be delivered. Nothing is sold or shared for advertising.'] },
+      { h: 'Short version', p: ['The Thinkflies app has no ads, no analytics, no tracking and no social features. This website uses Google Analytics to count visits: it sets cookies and tells us which pages are viewed, roughly where visitors come from and what kind of device they use. Its advertising features are switched off. If a parent chooses to save progress or claim Jonu’s gift, the details they type are stored securely online (Google Firebase) so progress can come back on a new phone and the gift can be delivered. Nothing is sold or shared for advertising.'] },
       { h: 'What we collect, and why', p: ['Only when a parent chooses “save progress” or claims the gift:'], ul: [
         'Parent’s mobile number — verified with a one-time SMS code (Firebase Phone Authentication). Used to sign in, bring progress back, and contact you about the gift.',
         'Child’s nickname and age — used to say the name in stories and show progress. Please use a nickname, not a full name.',
@@ -29,10 +29,10 @@ export const privacy: Record<Lang, LegalPage> = {
   },
   bn: {
     title: 'গোপনীয়তা নীতি',
-    updated: 'সর্বশেষ হালনাগাদ: ১২ নভেম্বর ২০২৬',
+    updated: 'সর্বশেষ হালনাগাদ: ১ জানুয়ারি ২০২৭',
     intro: 'Thinkflies হলো ৩–৫ বছরের শিশু ও তাদের অভিভাবকদের জন্য চিন্তা-খেলার অ্যাপ।',
     sections: [
-      { h: 'সংক্ষেপে', p: ['Thinkflies-তে কোনো বিজ্ঞাপন, অ্যানালিটিক্স, ট্র্যাকিং বা সোশ্যাল ফিচার নেই। অভিভাবক যদি অগ্রগতি সেভ করেন বা জনুর উপহার নিতে চান, তাহলে তাঁর দেওয়া তথ্য নিরাপদে অনলাইনে (Google Firebase) রাখা হয়, যাতে নতুন ফোনে অগ্রগতি ফিরে পাওয়া যায় এবং উপহার পাঠানো যায়। কিছুই বিক্রি করা হয় না, বিজ্ঞাপনের জন্যও কাউকে দেওয়া হয় না।'] },
+      { h: 'সংক্ষেপে', p: ['Thinkflies অ্যাপে কোনো বিজ্ঞাপন, অ্যানালিটিক্স, ট্র্যাকিং বা সোশ্যাল ফিচার নেই। এই ওয়েবসাইটে ভিজিট গোনার জন্য Google Analytics ব্যবহার করা হয়: এটি কুকি রাখে এবং কোন পাতা দেখা হলো, ভিজিটর মোটামুটি কোথা থেকে এলেন ও কী ধরনের ডিভাইস ব্যবহার করছেন তা আমাদের জানায়। এর বিজ্ঞাপন-সংক্রান্ত ফিচার বন্ধ রাখা হয়েছে। অভিভাবক যদি অগ্রগতি সেভ করেন বা জনুর উপহার নিতে চান, তাহলে তাঁর দেওয়া তথ্য নিরাপদে অনলাইনে (Google Firebase) রাখা হয়, যাতে নতুন ফোনে অগ্রগতি ফিরে পাওয়া যায় এবং উপহার পাঠানো যায়। কিছুই বিক্রি করা হয় না, বিজ্ঞাপনের জন্যও কাউকে দেওয়া হয় না।'] },
       { h: 'আমরা কী সংগ্রহ করি এবং কেন', p: ['শুধু যখন অভিভাবক “অগ্রগতি সেভ” বেছে নেন বা উপহার নেন:'], ul: [
         'অভিভাবকের মোবাইল নম্বর — একবারের এসএমএস কোড দিয়ে যাচাই করা হয় (Firebase Phone Authentication)। সাইন-ইন, অগ্রগতি ফিরিয়ে আনা এবং উপহারের বিষয়ে যোগাযোগের জন্য।',
         'শিশুর ডাকনাম ও বয়স — গল্পে নাম বলা এবং অগ্রগতি দেখানোর জন্য। অনুগ্রহ করে পুরো নাম নয়, ডাকনাম দিন।',
