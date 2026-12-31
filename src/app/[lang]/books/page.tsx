@@ -22,6 +22,9 @@ export default async function Page({ params }: P) {
       <section style={{ marginTop: 48, lineHeight: 1.7, maxWidth: 760 }}>
         <h2>{s.heading}</h2>
         <p>{s.intro}</p>
+        <p>{lang === 'bn'
+          ? <>বই ছাড়াও ঘরে খেলতে পারেন: <a href="/bn/blog/bacchader-buddhir-khela/">বাচ্চাদের বুদ্ধির খেলা, ঘরের জিনিস দিয়ে ১০টি</a></>
+          : <>Also try at home: <a href="/en/blog/problem-solving-activities/">problem solving activities for preschoolers</a></>}</p>
         <h3>{s.skillsHeading}</h3>
         <ul>{s.skills.map((x) => <li key={x}>{x}</li>)}</ul>
         <h3>{s.faqHeading}</h3>

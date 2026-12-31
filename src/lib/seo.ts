@@ -12,7 +12,7 @@ export const COPY: Record<Lang, Record<PageKey, { title: string; description: st
   en: {
     home: { title: 'Thinkflies: Baby & Kids Brain Boosting Games and Books (3–5)', description: 'Brain boosting games, activity books and play kits for little ones aged 3–5 in Bangla and English. Screen-light thinking play that parents and kids do together.' },
     blog: { title: 'Why Thinkflies? Who it is for, and what children gain | Thinkflies', description: 'How small everyday problems grow big thinking — a plain guide for parents, grandparents and everyone who looks after a little one.' },
-    books: { title: 'Brain Booster Book for Kids 3–5 | Baby Brain Development Activity Book', description: 'Brainy Bee: a 33-page brain games activity book for 3–5 year olds with mazes, logic puzzles, counting and colouring. Cash on delivery in Bangladesh.' },
+    books: { title: 'Kids Activity Book in Bangladesh (Age 3–5) | Brainy Bee', description: 'Brainy Bee is a 33-page kids activity book for ages 3–5 with brain games: mazes, logic puzzles, counting and colouring. Cash on delivery in Bangladesh.' },
     privacy: { title: 'Privacy Policy — Thinkflies', description: 'What Thinkflies keeps about you and your child, why, where it is stored and how to delete it.' },
     contact: { title: 'Contact — Thinkflies', description: 'Questions, ideas or a problem with the app? Write to the Thinkflies team.' },
     waitlist: { title: 'Join the Thinkflies waitlist', description: 'Leave your number and be first to know when Thinkflies, the free thinking-games app for children aged 3–5, is ready.' },
@@ -21,7 +21,7 @@ export const COPY: Record<Lang, Record<PageKey, { title: string; description: st
   bn: {
     home: { title: 'Thinkflies: ৩–৫ বছরের বাচ্চাদের ব্রেইন গেম ও অ্যাক্টিভিটি বই', description: '৩–৫ বছরের বাচ্চাদের বুদ্ধির খেলা, অ্যাক্টিভিটি বই ও প্লে কিট — বাংলা ও ইংরেজিতে। বাবা-মা আর বাচ্চা একসাথে খেলেন।' },
     blog: { title: 'কেন Thinkflies? কাদের জন্য, আর বাচ্চারা কী পায় | Thinkflies', description: 'ঘরের ছোট ছোট সমস্যা কীভাবে বড় ভাবনা তৈরি করে — অভিভাবক, দাদা-দাদি ও শিশুর যত্ন নেওয়া সবার জন্য একটি সহজ গাইড।' },
-    books: { title: 'বাচ্চাদের বুদ্ধি বিকাশের অ্যাক্টিভিটি বই (৩–৫ বছর) | মৌ-এর মগজ খেলা', description: 'বাচ্চাদের ব্রেইন গেম বই: ৩৩ পৃষ্ঠায় গোলকধাঁধা, যুক্তির ধাঁধা, গোনা ও রং করা। ৩–৫ বছরের জন্য। সারা দেশে ক্যাশ অন ডেলিভারি।' },
+    books: { title: 'বাচ্চাদের অ্যাক্টিভিটি বই (৩–৫ বছর) | মৌ-এর মগজ খেলা', description: 'বাচ্চাদের অ্যাক্টিভিটি ও বুদ্ধির খেলার বই: ৩৩ পৃষ্ঠায় গোলকধাঁধা, ধাঁধা, গোনা ও রং করা। ৩–৫ বছরের জন্য। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।' },
     privacy: { title: 'গোপনীয়তা নীতি — Thinkflies', description: 'Thinkflies আপনার ও আপনার শিশুর কী তথ্য রাখে, কেন রাখে, কোথায় থাকে আর কীভাবে মুছবেন।' },
     contact: { title: 'যোগাযোগ — Thinkflies', description: 'প্রশ্ন, পরামর্শ বা অ্যাপে সমস্যা? Thinkflies দলকে লিখুন।' },
     waitlist: { title: 'Thinkflies ওয়েটলিস্টে নাম লেখান', description: 'নম্বর দিন, ৩–৫ বছরের শিশুদের ফ্রি ভাবনার খেলার অ্যাপ Thinkflies চালু হলেই সবার আগে জানুন।' },

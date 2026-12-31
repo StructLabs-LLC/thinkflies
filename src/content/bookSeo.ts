@@ -5,7 +5,7 @@ const bn = (n: number) => n.toLocaleString('bn-BD');
 
 export const BOOK_SEO: Record<Lang, { heading: string; intro: string; skillsHeading: string; skills: string[]; faqHeading: string; faqs: [string, string][] }> = {
   bn: {
-    heading: '৩–৫ বছরের বাচ্চাদের বুদ্ধি বিকাশের অ্যাক্টিভিটি বই',
+    heading: 'বাচ্চাদের অ্যাক্টিভিটি বই: ৩–৫ বছরের বুদ্ধির খেলা',
     intro: 'মৌ-এর মগজ খেলা একটা ছাপানো ব্রেইন গেম বই। বাচ্চা দেখে, ভাবে, আঁকে আর নিজে সমাধান করে — বাবা-মা পাশে বসে সঙ্গ দেন। মোবাইল থেকে একটু দূরে থাকার জন্য এটা ভালো একটা কাজ।',
     skillsHeading: 'বইটি দিয়ে বাচ্চা কী চর্চা করে',
     skills: ['মনোযোগ', 'যুক্তি ও ধাঁধা সমাধান', 'স্মৃতি', 'গোনা ও আকার চেনা', 'রং করা ও হাতের দক্ষতা'],
@@ -18,7 +18,7 @@ export const BOOK_SEO: Record<Lang, { heading: string; intro: string; skillsHead
     ],
   },
   en: {
-    heading: 'A brain boosting activity book for kids aged 3–5',
+    heading: 'A kids activity book in Bangladesh for ages 3–5',
     intro: 'Looking for baby brain boosting activities or a brain development book for your little one? Brainy Bee is a printed brain booster book for ages 3–5. Your child looks, thinks, draws and solves on their own while you sit alongside — a good screen-free activity to share.',
     skillsHeading: 'What your child practises',
     skills: ['Focus', 'Logic puzzles and problem solving', 'Memory', 'Counting and shapes', 'Colouring and fine motor control'],
