@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import type { BlogContent, Lang } from '@/content/types';
 import { PLAY_URL } from '@/lib/site';
 import { LangSwitch } from './LangSwitch';
+import { FB_URL, posts } from '@/content/posts';
 
 export function Blog({ lang, c }: { lang: Lang; c: BlogContent }) {
   const { t, img, sections } = c;
@@ -115,6 +116,11 @@ export function Blog({ lang, c }: { lang: Lang; c: BlogContent }) {
 </article>
 </div>
 
+<nav style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 20px 32px", display: "flex", flexDirection: "column", gap: "12px" }}>
+<b style={{ fontFamily: "var(--hm-head)", fontSize: "24px" }}>{lang === 'bn' ? 'আরও পড়ুন' : 'Read next'}</b>
+{posts.filter((p) => p.lang === lang).map((p) => (<a key={p.slug} href={`/${lang}/blog/${p.slug}/`} style={{ display: "block", padding: "18px 20px", background: "#FFFFFF", borderRadius: "18px", color: "#111111", textDecoration: "none", fontWeight: 700 }}>{p.title} →</a>))}
+</nav>
+
 <section id="blog-get" style={{ padding: "24px 20px 88px" }}>
 <div className="hm-inu" style={{ maxWidth: "1060px", margin: "0 auto", background: "#FFB82E", borderRadius: "40px", padding: "clamp(28px, 5vw, 56px)", display: "flex", flexWrap: "wrap", gap: "36px", alignItems: "center" }}>
 <div style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -140,7 +146,7 @@ export function Blog({ lang, c }: { lang: Lang; c: BlogContent }) {
 <footer style={{ background: "#111111", color: "#FAF9F6", padding: "40px 20px" }}>
 <div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center", justifyContent: "space-between" }}>
 <span style={{ fontFamily: "var(--hm-head)", fontSize: "22px", color: "#FFB82E" }}>{t.tagline}</span>
-<nav aria-label={t.footerLabel} style={{ display: "flex", gap: "20px" }}><a href={`/${lang}/privacy/`} style={{ color: "#FAF9F6", fontSize: "15px" }}>{t.fPrivacy}</a><a href={`/${lang}/contact/`} style={{ color: "#FAF9F6", fontSize: "15px" }}>{t.fContact}</a></nav>
+<nav aria-label={t.footerLabel} style={{ display: "flex", gap: "20px" }}><a href={`/${lang}/privacy/`} style={{ color: "#FAF9F6", fontSize: "15px" }}>{t.fPrivacy}</a><a href={`/${lang}/contact/`} style={{ color: "#FAF9F6", fontSize: "15px" }}>{t.fContact}</a><a href={FB_URL} style={{ color: "#FAF9F6", fontSize: "15px" }}>Facebook</a></nav>
 <span style={{ fontSize: "13px", color: "#A9A9A1" }}>{t.copyright}</span>
 </div>
 </footer>

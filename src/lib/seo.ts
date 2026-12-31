@@ -49,7 +49,7 @@ export function metaFor(lang: Lang, page: PageKey): Metadata {
   };
 }
 
-const ORG = { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Thinkflies', url: `${SITE_URL}/`, logo: `${SITE_URL}/favicon-192.png` };
+const ORG = { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Thinkflies', url: `${SITE_URL}/`, logo: `${SITE_URL}/favicon-192.png`, sameAs: ['https://www.facebook.com/profile.php?id=61596966071226'] };
 const SITE = { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: `${SITE_URL}/`, name: 'Thinkflies', inLanguage: ['en', 'bn'], publisher: { '@id': `${SITE_URL}/#org` } };
 
 export function homeLd(lang: Lang, c: HomeContent) {

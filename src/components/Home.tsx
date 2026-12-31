@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { FB_URL } from '@/content/posts';
 import { Fragment } from 'react';
 import type { HomeContent, Lang } from '@/content/types';
 import { PLAY_URL } from '@/lib/site';
@@ -283,6 +284,8 @@ export function Home({ lang, c }: { lang: Lang; c: HomeContent }) {
 <a href="#faqTitle" style={{ color: "#FAF9F6", fontSize: "15px", padding: "10px 0" }}>{t.fFaq}</a>
 <a href="#download" style={{ color: "#FAF9F6", fontSize: "15px", padding: "10px 0" }}>{t.navDownload}</a>
 <a href={`/${lang}/contact/`} style={{ color: "#FAF9F6", fontSize: "15px", padding: "10px 0" }}>{t.fContact}</a>
+<a href={FB_URL} style={{ color: "#FAF9F6", fontSize: "15px", padding: "10px 0" }}>Facebook</a>
+<a href="https://structlabs.io/" style={{ color: "#FAF9F6", fontSize: "15px", padding: "10px 0" }}>StructLabs.io</a>
 <a href={`/${lang}/delete-account/`} style={{ color: "#FAF9F6", fontSize: "15px", padding: "10px 0" }}>{t.fDelete}</a>
 </nav>
 <span style={{ width: "100%", fontSize: "13px", color: "#A9A9A1" }}>{t.copyright}</span>
