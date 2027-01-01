@@ -53,7 +53,7 @@ export const removeMsg = (col: 'supportMessages' | 'deletionRequests', id: strin
 export type OrderStatus = 'new' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
 export const ORDER_STATUS: OrderStatus[] = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'];
 export interface OrderRow {
-  id: string; orderNo: string; name: string; phone: string; district: string; address: string; note: string;
+  id: string; orderNo: string; name: string; phone: string; district: string; address: string; note: string; email: string;
   qty: number; total: number; status: OrderStatus; lang: string; when: number;
 }
 export async function loadOrders(): Promise<OrderRow[]> {
@@ -61,7 +61,8 @@ export async function loadOrders(): Promise<OrderRow[]> {
   return q.docs.map((d) => {
     const x = d.data();
     return {
-      id: d.id, orderNo: s(x.orderNo), name: s(x.name), phone: s(x.phone), district: s(x.district), address: s(x.address), note: s(x.note),
+      id: d.id, orderNo: s(x.orderNo), name: s(x.name), phone: s(x.phone), district: s(x.district), address: s(x.address), // The website keeps the e-mail at the start of the note: "Email: a@b.com | note".
+      note: s(x.note).replace(/^Email: [^\s|]+( \| )?/, ''), email: s(x.email) || (s(x.note).match(/^Email: ([^\s|]+)/)?.[1] ?? ''),
       qty: typeof x.qty === 'number' ? x.qty : 1, total: typeof x.total === 'number' ? x.total : 0,
       status: (ORDER_STATUS.includes(x.status) ? x.status : 'new') as OrderStatus, lang: s(x.lang), when: ms(x.createdAt),
     };

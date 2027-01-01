@@ -146,7 +146,7 @@ function OrderList({ rows, onChange }: { rows: OrderRow[]; onChange: () => void 
             <span>{o.qty} × book · ৳{o.total} (COD)</span>
             <span style={{ marginLeft: 'auto', fontSize: 13, color: '#62625C' }}>{o.lang.toUpperCase()} · {when(o.when)}</span>
           </div>
-          <div><b>{o.name}</b> · <a href={`https://wa.me/${o.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">WhatsApp {o.phone}</a></div>
+          <div><b>{o.name}</b> · <a href={`https://wa.me/${o.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">WhatsApp {o.phone}</a>{o.email && <> · <a href={`mailto:${o.email}`}>{o.email}</a></>}</div>
           <div style={{ overflowWrap: 'anywhere' }}>{o.district}: {o.address}</div>
           {o.note && <div style={{ overflowWrap: 'anywhere', color: '#3A3A36' }}>Note: {o.note}</div>}
           <select aria-label="Order status" value={o.status} style={{ ...fieldStyle, width: 'auto', minHeight: 44, marginTop: 6, justifySelf: 'start' }}
