@@ -18,8 +18,9 @@ export const other = (l: Lang): Lang => (l === 'en' ? 'bn' : 'en');
 
 /** Book store prices (BDT). BOOK_PRICE is the offer price that is charged; BOOK_REGULAR_PRICE is shown struck through. */
 export const BOOK_PRICE = 599;
-export const BOOK_REGULAR_PRICE = 699;
-export const BOOK_DELIVERY = 80;
+export const BOOK_REGULAR_PRICE = 799;
+export const BOOK_DELIVERY = 80; // inside Dhaka
+export const BOOK_DELIVERY_OUTSIDE = 120; // rest of Bangladesh
 /** Order e-mail via EmailJS (free tier). Leave unset to skip the e-mail; orders are still saved and shown in /admin/. */
 export const EMAILJS = {
   service: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? '',

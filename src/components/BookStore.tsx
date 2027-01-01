@@ -4,8 +4,8 @@
 import { useRef, useState, type FormEvent } from 'react';
 import type { Lang } from '@/content/types';
 import { BOOK_IMAGES, books } from '@/content/books';
-import { OrderError, orderTotal, placeOrder } from '@/lib/orders';
-import { BOOK_DELIVERY, BOOK_PRICE, BOOK_REGULAR_PRICE } from '@/lib/site';
+import { OrderError, deliveryFor, orderTotal, placeOrder } from '@/lib/orders';
+import { BOOK_DELIVERY, BOOK_DELIVERY_OUTSIDE, BOOK_PRICE, BOOK_REGULAR_PRICE } from '@/lib/site';
 import { throttle } from '@/lib/validate';
 import { btnStyle, cardStyle, fieldStyle, h1Style, labelStyle, msgStyle } from './PageShell';
 
@@ -18,6 +18,7 @@ const num = (n: number, lang: Lang) => (lang === 'bn' ? String(n).replace(/\d/g,
 export function BookStore({ lang }: { lang: Lang }) {
   const t = books[lang];
   const [qty, setQty] = useState(1);
+  const [area, setArea] = useState('');
   const [state, setState] = useState<'idle' | 'busy' | string>('idle');
   const [done, setDone] = useState<{ orderNo: string; total: number } | null>(null);
   const [zoom, setZoom] = useState<string | null>(null);
@@ -27,19 +28,19 @@ export function BookStore({ lang }: { lang: Lang }) {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
-    if (hp.current?.value) { setDone({ orderNo: 'HM-00000', total: orderTotal(qty) }); return; }
+    if (hp.current?.value) { setDone({ orderNo: 'HM-00000', total: orderTotal(qty, area) }); return; }
     if (!throttle(store, 20_000)) { setState(t.tooMany); return; }
     setState('busy');
     try {
       const r = await placeOrder({
-        name: String(f.get('name') ?? ''), phone: String(f.get('phone') ?? ''), district: String(f.get('district') ?? ''),
-        address: String(f.get('address') ?? ''), note: String(f.get('note') ?? ''), qty,
+        name: String(f.get('name') ?? ''), phone: String(f.get('phone') ?? ''), email: String(f.get('email') ?? ''),
+        address: String(f.get('address') ?? ''), note: String(f.get('note') ?? ''), area, qty,
       }, lang);
-      setDone(r); setState('idle'); form.reset(); setQty(1);
+      setDone(r); setState('idle'); form.reset(); setQty(1); setArea('');
     } catch (err) {
       last = 0;
       const code = err instanceof OrderError ? err.code : 'failed';
-      setState(code === 'required' ? t.required : code === 'phone' ? t.phoneBad : code === 'unavailable' ? t.unavailable : t.failed);
+      setState(code === 'required' ? t.required : code === 'email' ? (lang === 'bn' ? 'সঠিক ইমেইল লিখুন।' : 'Please enter a valid email.') : code === 'phone' ? t.phoneBad : code === 'unavailable' ? t.unavailable : t.failed);
     }
   }
 
@@ -121,10 +122,10 @@ export function BookStore({ lang }: { lang: Lang }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '4px 20px 18px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
                 <label style={lb}>{t.name}<input name="name" autoComplete="name" maxLength={80} required style={cf} /></label>
-                <label style={lb}>{t.phone}<input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder="01XXXXXXXXX" required style={cf} /></label>
+                <label style={lb}>{lang === 'bn' ? 'হোয়াটসঅ্যাপ নাম্বার' : 'WhatsApp number'}<input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder="01XXXXXXXXX" required style={cf} /></label>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: 10, alignItems: 'end' }}>
-                <label style={lb}>{t.district}<input name="district" autoComplete="address-level2" maxLength={60} required style={cf} /></label>
+                <label style={lb}>{lang === 'bn' ? 'ইমেইল' : 'Email'}<input name="email" type="email" inputMode="email" autoComplete="email" maxLength={100} placeholder="name@gmail.com" required style={cf} /></label>
                 <div style={lb}>
                   <span id="qtyl">{t.qty}</span>
                   <div role="group" aria-labelledby="qtyl" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -134,13 +135,18 @@ export function BookStore({ lang }: { lang: Lang }) {
                   </div>
                 </div>
               </div>
+              <div role="radiogroup" aria-label={t.delivery} style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', fontSize: 14, fontWeight: 600 }}>
+                {([['dhaka', BOOK_DELIVERY, lang === 'bn' ? 'ঢাকার ভেতরে' : 'Inside Dhaka'], ['outside', BOOK_DELIVERY_OUTSIDE, lang === 'bn' ? 'ঢাকার বাইরে' : 'Outside Dhaka']] as const).map(([v, fee, label]) => (
+                  <label key={v} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><input type="radio" name="area" value={v} checked={area === v} onChange={() => setArea(v)} required />{label} ({money(fee, lang)})</label>
+                ))}
+              </div>
               <label style={lb}>{t.address}<textarea name="address" rows={2} autoComplete="street-address" maxLength={300} required style={{ ...cf, resize: 'none' }} /></label>
-              <label style={lb}>{t.note}<input name="note" maxLength={300} placeholder={t.notePh} style={cf} /></label>
+              <label style={lb}>{t.note}<input name="note" maxLength={180} placeholder={t.notePh} style={cf} /></label>
               <input ref={hp} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
               <div style={{ display: 'grid', gap: 3, padding: '10px 14px', borderRadius: 12, background: '#EAF3E4' }}>
                 {row(`${t.price} × ${num(qty, lang)}`, money(BOOK_PRICE * qty, lang))}
-                {row(t.delivery, BOOK_DELIVERY ? money(BOOK_DELIVERY, lang) : t.free)}
-                {row(`${t.total} (${t.cod})`, money(orderTotal(qty), lang), true)}
+                {row(t.delivery, area ? money(deliveryFor(area), lang) : `${money(BOOK_DELIVERY, lang)} / ${money(BOOK_DELIVERY_OUTSIDE, lang)}`)}
+                {row(`${t.total} (${t.cod})`, area ? money(orderTotal(qty, area), lang) : '—', true)}
               </div>
               <div><button type="submit" disabled={state === 'busy'} style={{ ...btnStyle, minHeight: 46, background: '#E96B45', color: '#fff', opacity: state === 'busy' ? 0.6 : 1 }}>{state === 'busy' ? t.placing : t.place}</button></div>
               <div role="status" aria-live="polite">

@@ -1,4 +1,4 @@
-import { BOOK_DELIVERY, BOOK_PRICE } from '@/lib/site';
+import { BOOK_DELIVERY, BOOK_DELIVERY_OUTSIDE, BOOK_PRICE } from '@/lib/site';
 import type { Lang } from './types';
 
 const bn = (n: number) => n.toLocaleString('bn-BD');
@@ -13,7 +13,7 @@ export const BOOK_SEO: Record<Lang, { heading: string; intro: string; skillsHead
     faqs: [
       ['বইটি কোন বয়সের জন্য?', '৩ থেকে ৫ বছরের বাচ্চাদের জন্য।'],
       ['বইয়ে কী কী আছে?', '৩৩ পৃষ্ঠায় গোলকধাঁধা, যুক্তির খেলা, গোনা আর রং করা।'],
-      ['বইটির দাম কত?', 'বইয়ের দাম ' + bn(BOOK_PRICE) + ' টাকা, ডেলিভারি চার্জ ' + bn(BOOK_DELIVERY) + ' টাকা।'],
+      ['বইটির দাম কত?', 'বইয়ের দাম ' + bn(BOOK_PRICE) + ' টাকা। ডেলিভারি চার্জ ঢাকার ভেতরে ' + bn(BOOK_DELIVERY) + ' টাকা, ঢাকার বাইরে সারা বাংলাদেশে ' + bn(BOOK_DELIVERY_OUTSIDE) + ' টাকা।'],
       ['কীভাবে অর্ডার করব?', 'এই পাতার ফর্ম থেকে অর্ডার করুন। টাকা দেবেন বই হাতে পেয়ে (ক্যাশ অন ডেলিভারি)।'],
     ],
   },
@@ -26,7 +26,7 @@ export const BOOK_SEO: Record<Lang, { heading: string; intro: string; skillsHead
     faqs: [
       ['What age is the book for?', 'Children aged 3 to 5.'],
       ['What is inside?', '33 pages of mazes, logic games, counting and colouring.'],
-      ['What is the price of the book?', 'BDT ' + BOOK_PRICE + ', plus BDT ' + BOOK_DELIVERY + ' delivery.'],
+      ['What is the price of the book?', 'BDT ' + BOOK_PRICE + '. Delivery is BDT ' + BOOK_DELIVERY + ' inside Dhaka and BDT ' + BOOK_DELIVERY_OUTSIDE + ' anywhere else in Bangladesh.'],
       ['How do I order?', 'Use the order form on this page and pay cash on delivery.'],
     ],
   },

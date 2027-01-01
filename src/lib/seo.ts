@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { BlogContent, HomeContent, Lang } from '@/content/types';
 import { LANGS } from '@/content/types';
-import { BOOK_PRICE, OG_LOCALE, SITE_URL } from './site';
+import { BOOK_DELIVERY_OUTSIDE, BOOK_PRICE, OG_LOCALE, SITE_URL } from './site';
 import { BOOK_SEO } from '@/content/bookSeo';
 
 export type PageKey = 'home' | 'blog' | 'books' | 'privacy' | 'contact' | 'delete-account' | 'waitlist';
@@ -79,7 +79,7 @@ export function booksLd(lang: Lang) {
     '@context': 'https://schema.org',
     '@graph': [
       ORG, SITE,
-      { '@type': ['Book', 'Product'], name: lang === 'bn' ? 'মৌ-এর মগজ খেলা' : 'Buzzy’s Brain Games (Brainy Bee)', description: COPY[lang].books.description, image: `${SITE_URL}/images/books/brainy-bee${lang === 'en' ? '-en' : ''}-cover.webp`, inLanguage: lang, numberOfPages: 33, typicalAgeRange: '3-5', brand: { '@type': 'Brand', name: 'Thinkflies' }, offers: { '@type': 'Offer', price: String(BOOK_PRICE), priceCurrency: 'BDT', url: urlOf(lang, 'books') } },
+      { '@type': ['Book', 'Product'], name: lang === 'bn' ? 'মৌ-এর মগজ খেলা' : 'Buzzy’s Brain Games (Brainy Bee)', description: COPY[lang].books.description, image: `${SITE_URL}/images/books/brainy-bee${lang === 'en' ? '-en' : ''}-cover.webp`, inLanguage: lang, numberOfPages: 33, typicalAgeRange: '3-5', brand: { '@type': 'Brand', name: 'Thinkflies' }, offers: { '@type': 'Offer', price: String(BOOK_PRICE), priceCurrency: 'BDT', url: urlOf(lang, 'books'), availability: 'https://schema.org/InStock', shippingDetails: { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD' }, shippingRate: { '@type': 'MonetaryAmount', maxValue: BOOK_DELIVERY_OUTSIDE, currency: 'BDT' } } } },
       { '@type': 'FAQPage', mainEntity: BOOK_SEO[lang].faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   };
