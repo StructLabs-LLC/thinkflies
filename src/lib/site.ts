@@ -5,7 +5,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.thinkf
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.thinkflies.app';
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? '';
 /** WhatsApp number for support, digits only with country code (e.g. 8801XXXXXXXXX). Override with NEXT_PUBLIC_WHATSAPP. */
-export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP ?? '8801636028679').replace(/\D/g, '');
+export const WHATSAPP_NUMBER = '8801636028679';
 export const waLink = (lang: Lang) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lang === 'bn' ? 'হ্যালো Thinkflies! আমার একটা প্রশ্ন আছে।' : 'Hello Thinkflies! I have a question.')}`;
 export const ADMIN_EMAILS = (process.env.NEXT_PUBLIC_ADMIN_EMAILS ?? 'subscriptionstructlab@gmail.com,ashibadnan42@gmail.com,adnan42916@gmail.com').split(',').map((s) => s.trim().toLowerCase());
